@@ -4,7 +4,8 @@ import React from 'react';
 export default function Footer() {
     return (
         <footer className="w-full bg-white text-black mt-auto font-extrabold px-5 md:px-[5%] pb-[calc(2rem+env(safe-area-inset-bottom,0px))] md:pb-12">
-            <div className="border-t border-black pt-6"></div>
+            {/* Footer divider */}
+            <div className="h-[1.5px] bg-black mb-6" aria-hidden="true"></div>
             <div className="flex flex-row justify-between items-stretch gap-4 md:gap-8">
                 {/* Left Side: Copyright & Location */}
                 <div className="flex flex-col justify-between">
@@ -25,7 +26,7 @@ export default function Footer() {
                             <circle cx="370" cy="142" r="10" fill="currentColor" />
                         </svg>
                     </Link>
-                    <Link href="mailto:yavuz.mountain@gmail.com" className="hover:opacity-60 transition-opacity" aria-label="Email">
+                    <Link href="mailto:yavuz.dagdelen@ug.bilkent.edu.tr" className="hover:opacity-60 transition-opacity" aria-label="Email">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" stroke="currentColor" strokeWidth="38" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 md:w-8 md:h-8">
                             <rect x="48" y="48" width="416" height="320" rx="40" />
                             <path d="M48 68 l208 166 l208 -166" />

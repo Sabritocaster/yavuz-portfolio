@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
-import Link from 'next/link';
-import FluidBackground from '@/components/FluidBackground';
+import UnderlineLink from '@/components/UnderlineLink';
+import DotGridBackground from '@/components/DotGridBackground';
 
 export default function NotFound() {
     useEffect(() => {
@@ -14,8 +14,8 @@ export default function NotFound() {
 
     return (
         <div className="w-full h-dvh min-h-dvh bg-[#ffd400] text-black overflow-hidden relative">
-            {/* Fluid Animation Background */}
-            <FluidBackground className="absolute inset-0 w-full h-full z-0" />
+            {/* Dot grid background that reacts to the pointer */}
+            <DotGridBackground className="absolute inset-0 w-full h-full z-0" />
 
             {/* Content Overlay */}
             <div className="relative z-10 w-full h-full px-5 md:px-[5%] pt-32 lg:pt-42 flex flex-col pb-safe justify-between pointer-events-none">
@@ -24,7 +24,7 @@ export default function NotFound() {
                         404*
                     </h1>
                     <h2 className="text-4xl md:text-[8vw] leading-tight md:leading-none font-semibold tracking-tight mt-2">
-                        Page not <Link href="/" className="text-black cursor-pointer underline decoration-black underline-offset-[6px] md:underline-offset-[10px] transition-colors duration-500 hover:decoration-transparent">foun<span className="glyph-d">d</span></Link>.
+                        Page not <UnderlineLink href="/" className="inline-block text-black cursor-pointer underline-offset-[6px] md:underline-offset-[10px]">foun<span className="glyph-d">d</span></UnderlineLink>.
                     </h2>
                 </div>
 

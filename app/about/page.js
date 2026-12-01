@@ -1,6 +1,6 @@
 import { aboutContent } from '@/data/about';
 import Footer from '@/components/Footer';
-import Link from 'next/link';
+import UnderlineLink from '@/components/UnderlineLink';
 import { SITE_URL, PERSON_ID, WEBSITE_ID, baseOpenGraph, baseTwitter, JsonLd } from '@/lib/seo';
 
 const ABOUT_DESCRIPTION =
@@ -66,19 +66,19 @@ export default function About() {
 
                     <div className="mt-auto">
                         <p className="text-base md:text-lg">{location}</p>
-                        <Link 
+                        <UnderlineLink 
                             href="https://www.instagram.com/ben_isla_/" 
                             target="_blank" 
-                            className="text-base md:text-lg block underline decoration-current underline-offset-2 transition-all duration-300 hover:decoration-transparent"
+                            className="text-base md:text-lg block w-fit underline-offset-2"
                         >
                             Instagram
-                        </Link>
-                        <Link 
-                            href="mailto:yavuz.mountain@gmail.com" 
-                            className="text-base md:text-lg block underline decoration-current underline-offset-2 transition-all duration-300 hover:decoration-transparent"
+                        </UnderlineLink>
+                        <UnderlineLink 
+                            href="mailto:yavuz.dagdelen@ug.bilkent.edu.tr" 
+                            className="text-base md:text-lg block w-fit underline-offset-2"
                         >
-                            yavuz.mountain@gmail.com
-                        </Link>
+                            yavuz.dagdelen@ug.bilkent.edu.tr
+                        </UnderlineLink>
                     </div>
                 </div>
             </div>

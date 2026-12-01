@@ -21,7 +21,7 @@ export default function CategoryButtons({ categories }) {
                 <button
                     key={category}
                     onClick={() => scrollToCategory(category)}
-                    className="border border-black pt-2.5 pb-3.5 md:pt-3 md:pb-4.5 text-center font-extrabold hover:bg-black hover:text-white transition-all duration-300"
+                    className="wipe-btn border border-black pt-2.5 pb-3.5 md:pt-3 md:pb-4.5 text-center font-extrabold"
                 >
                     {category}
                 </button>

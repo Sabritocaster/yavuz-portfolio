@@ -10,5 +10,5 @@ export const aboutContent = {
         'In my free time, I enjoy walking, chatting with friends, and discovering new places and tastes.',
     ],
     location: 'Ankara, Türkiye',
-    socials: ['Instagram', 'yavuz.mountain@gmail.com'],
+    socials: ['Instagram', 'yavuz.dagdelen@ug.bilkent.edu.tr'],
 };

@@ -73,7 +73,7 @@ const siteJsonLd = {
       image: absoluteUrl(DEFAULT_OG_IMAGE),
       jobTitle: "Graphic Design Student",
       description: SITE_DESCRIPTION,
-      email: "mailto:yavuz.mountain@gmail.com",
+      email: "mailto:yavuz.dagdelen@ug.bilkent.edu.tr",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Ankara",

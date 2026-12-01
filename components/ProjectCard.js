@@ -23,14 +23,18 @@ export default function ProjectCard({ project, className = "" }) {
                         <img
                             src={project.image}
                             alt={project.imageAlt || project.title}
-                            className={`w-full h-auto object-cover transition-opacity duration-500 block ${isInteractive ? 'group-hover:opacity-90' : ''}`}
+                            className="w-full h-auto object-cover block"
                         />
                     )
                 ) : (
-                    <div className={`w-full aspect-[4/3] bg-gray-400 transition-colors duration-300 ${isInteractive ? 'group-hover:bg-gray-500' : ''}`} />
+                    <div className="w-full aspect-[4/3] bg-gray-400" />
                 )}
             </div>
-            <h3 className={`text-sm mb-1 font-extrabold transition-opacity ${isInteractive ? 'group-hover:opacity-70' : ''}`}>
+            {/* Clickable cards: hovering the card draws a line under the title (see .ulink in globals.css) */}
+            <h3
+                className={`text-sm mb-1 font-extrabold ${isInteractive ? 'ulink ulink-reveal underline-offset-2' : ''}`}
+                data-line={isInteractive ? project.title : undefined}
+            >
                 {project.title}{project.wip && ' [WIP]'}
             </h3>
             <p className={`text-sm font-extrabold text-gray-500`}>{project.description}</p>
@@ -46,7 +50,7 @@ export default function ProjectCard({ project, className = "" }) {
     }
 
     return (
-        <Link href={`/work/${project.slug}`} className={`group block ${className}`}>
+        <Link href={`/work/${project.slug}`} className={`ulink-trigger block ${className}`}>
             <CardContent />
         </Link>
     );

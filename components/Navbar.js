@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import UnderlineLink from '@/components/UnderlineLink';
 import { useState, useEffect } from 'react';
 
 export default function Navbar({ theme = 'light', transparent = false }) {
@@ -8,6 +9,8 @@ export default function Navbar({ theme = 'light', transparent = false }) {
 
     // Determines color based on theme
     const textColor = theme === 'dark' ? 'text-white' : 'text-black';
+    // Colour of the sliding underline on the desktop links
+    const lineColor = theme === 'dark' ? '[--ulink-color:#fff]' : '[--ulink-color:#000]';
     const borderColor = theme === 'dark' ? 'border-black' : 'border-black';
     // Ana sayfa için transparent arka plan, diğer sayfalar için normal
     const bgColor = transparent ? 'bg-transparent' : (theme === 'dark' ? 'bg-black' : 'bg-white');
@@ -36,15 +39,15 @@ export default function Navbar({ theme = 'light', transparent = false }) {
 
                 {/* Desktop Navigation */}
                 <div className="hidden md:flex space-x-10">
-                    <Link href="/work" className={`text-lg font-medium ${textColor} underline decoration-transparent underline-offset-2 transition-all duration-300 hover:decoration-current`}>
+                    <UnderlineLink reveal href="/work" className={`text-lg font-medium ${textColor} ${lineColor} underline-offset-2`}>
                         Work
-                    </Link>
-                    <Link href="/about" className={`text-lg font-medium ${textColor} underline decoration-transparent underline-offset-2 transition-all duration-300 hover:decoration-current`}>
+                    </UnderlineLink>
+                    <UnderlineLink reveal href="/about" className={`text-lg font-medium ${textColor} ${lineColor} underline-offset-2`}>
                         About
-                    </Link>
-                    <Link href="/blog" className={`text-lg font-medium ${textColor} underline decoration-transparent underline-offset-2 transition-all duration-300 hover:decoration-current`}>
+                    </UnderlineLink>
+                    <UnderlineLink reveal href="/blog" className={`text-lg font-medium ${textColor} ${lineColor} underline-offset-2`}>
                         Blog
-                    </Link>
+                    </UnderlineLink>
                 </div>
 
                 {/* Mobile Hamburger Button */}

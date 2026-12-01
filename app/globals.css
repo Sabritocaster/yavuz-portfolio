@@ -26,6 +26,19 @@ body {
   letter-spacing: -0.025em;
 }
 
+/*
+ * One underline weight on every platform. Browsers pick their own "auto" thickness
+ * (Chrome uses 1/10 of the font size, Safari and Firefox differ), so set Chrome's
+ * value explicitly. In the base layer so Tailwind decoration-* utilities can override it.
+ */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    text-decoration-thickness: 0.1em;
+  }
+}
+
 /* Yellow background for home page and 404 page */
 html.is-yellow-page,
 body.is-yellow-page {
@@ -40,6 +53,107 @@ body.is-yellow-page {
 /* Sadece küçük 'd' harfi için ss01 */
 .glyph-d {
   font-feature-settings: "ss01" 1;
+}
+
+/* Sliding underline (see components/UnderlineLink.js) */
+.ulink {
+  position: relative;
+}
+
+.ulink::after {
+  /* Invisible copy of the link text; screen readers skip it where "/ ''" is supported */
+  content: attr(data-line);
+  content: attr(data-line) / "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* Extend below the text so the underline is inside the masked area */
+  bottom: -0.5em;
+  pointer-events: none;
+  user-select: none;
+  /* white-space is inherited, so a wrapped title wraps the same way in the copy */
+  /* Hide the copied letters but keep the underline (Chrome paints the line in the
+     text fill colour, so the colour is set on the line, not via text-fill-color) */
+  color: transparent;
+  text-decoration-line: underline;
+  text-decoration-color: var(--ulink-color, #000);
+  text-decoration-skip-ink: auto;
+  -webkit-mask-image: linear-gradient(#000, #000);
+  mask-image: linear-gradient(#000, #000);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: left;
+  mask-position: left;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  /* Gentle ease-out: starts moving at once (so a reversal halfway feels immediate),
+     then glides slowly into place */
+  transition: -webkit-mask-size 0.8s cubic-bezier(0.25, 0.6, 0.3, 1), mask-size 0.8s cubic-bezier(0.25, 0.6, 0.3, 1);
+}
+
+/*
+ * The line is always anchored on the left: it appears left → right and disappears
+ * right → left. Leaving halfway simply reverses from wherever the line is.
+ */
+
+/* Line shown at rest: hovering makes it disappear right → left. */
+.ulink:hover::after,
+.ulink:focus-visible::after,
+.ulink-reveal::after {
+  -webkit-mask-size: 0% 100%;
+  mask-size: 0% 100%;
+}
+
+/* Reveal variant (navbar, project titles): hidden at rest, appears left → right.
+   .ulink-trigger lets a bigger parent, like a whole project card, start it. */
+.ulink-reveal:hover::after,
+.ulink-reveal:focus-visible::after,
+.ulink-trigger:hover .ulink-reveal::after,
+.ulink-trigger:focus-visible .ulink-reveal::after {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+/*
+ * Fill wipe for the Work page category buttons.
+ * A white layer in "difference" blend mode turns the white background black and the
+ * black text white, so the text flips colour exactly where the fill has reached.
+ * Like the underline, it is anchored left: fills left → right, empties right → left.
+ */
+.wipe-btn {
+  position: relative;
+  cursor: pointer;
+}
+
+.wipe-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+@media (hover: hover) {
+  .wipe-btn:hover::after {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Keyboard focus, and a pressed state on touch screens */
+.wipe-btn:focus-visible::after,
+.wipe-btn:active::after {
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ulink::after,
+  .wipe-btn::after {
+    transition: none;
+  }
 }
 
 /* Mobile viewport height fix */

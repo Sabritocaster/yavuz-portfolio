@@ -62,14 +62,14 @@ export const projects = [
     },
     {
         id: 20,
-        title: 'Logos 2026',
+        title: 'Logos',
         category: 'Branding',
-        description: 'Selected Marks & Identity Systems',
+        description: 'Selected Marks',
         slug: 'brand4',
         date: '2026',
         image: '/images/Branding/4_Logos/Logos_Thumbnail.gif',
         colSpan: 3,
-        longDescription: 'A curated collection of logos developed throughout 2026.',
+        longDescription: 'A curated collection of logos developed for the Turkish-German University Student Council Assembly (TAÜ ÖTK), The Backyard, a psychedelic rock band based in Istanbul, and SanArt, the Bülent Ecevit University Medicine Art Club.',
         noImageGap: true,
         details: [
             { type: 'image', src: '/images/Branding/4_Logos/1_TAU_Extended.png', isFullscreen: true },
@@ -127,7 +127,7 @@ export const projects = [
     },
     {
         id: 7,
-        title: 'Master of Polish Poster',
+        title: 'Masters of Polish Poster',
         category: 'Editorial',
         description: 'A Pocket Archive',
         slug: 'edit4',
