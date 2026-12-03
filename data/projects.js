@@ -228,13 +228,13 @@ export const projects = [
         slug: 'cashif',
         date: '2026',
         image: '/images/UI_UX/Cashif/Cashif_Website_Mockup.webp',
-        imageAlt: 'Cashif landing page on an iPad with the purple 3D logo, and a Cashif Instagram post on an iPhone announcing BTM pre-incubation acceptance',
+        imageAlt: 'Three Cashif app screens: weekly finance scenarios, a completed lesson with XP and streak, and a virtual stock portfolio simulation',
         colSpan: 6,
         seoDescription: 'Brand identity, landing page and social media design for Cashif, a gamified financial literacy and stock market simulation app.',
         keywords: ['Cashif', 'cashif app', 'fintech branding', 'financial literacy app', 'borsa simülasyonu', 'finansal okuryazarlık', 'landing page design', 'UI/UX design', 'Yavuz Dağdelen'],
         longDescription: 'Brand identity, landing page and social media design for Cashif, a financial literacy app that turns investing into a daily habit through a simulated stock market and gamified short lessons. The identity is built around a bold purple 3D mark and the line "Finansta kaybolma, cashif\'le keşfet."',
         details: [
-            { type: 'image', src: '/images/UI_UX/Cashif/Cashif_Website_Mockup.webp', alt: 'Cashif landing page and Instagram post mockup on iPad Pro and iPhone', isFullscreen: true },
+            { type: 'image', src: '/images/UI_UX/Cashif/Cashif_Website_Mockup.webp', alt: 'Cashif mobile app screens: scenarios, lesson complete and portfolio simulation', isFullscreen: true },
         ],
         wip: true,
         clickable: false
