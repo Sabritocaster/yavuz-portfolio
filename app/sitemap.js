@@ -17,7 +17,7 @@ export default async function sitemap() {
 
     // Only projects that actually have a detail page (see generateStaticParams in app/work/[id]).
     const projectUrls = projects
-        .filter((project) => project.clickable !== false && !project.wip)
+        .filter((project) => project.clickable !== false && !project.wip && !project.hidden)
         .map((project) => ({
             url: `${SITE_URL}/work/${project.slug}/`,
             lastModified: toIsoDate(project.date) || buildDate,

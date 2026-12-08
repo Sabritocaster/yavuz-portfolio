@@ -26,7 +26,8 @@ export const metadata = {
     },
 };
 
-const linkedProjects = projects.filter((p) => !p.wip && p.clickable !== false);
+// Hidden projects are reachable only by their direct link
+const linkedProjects = projects.filter((p) => !p.wip && p.clickable !== false && !p.hidden);
 
 const workJsonLd = {
     '@context': 'https://schema.org',
@@ -69,7 +70,7 @@ export default function Work() {
             {/* Vertical Content Flow */}
             <div className="flex flex-col gap-16 md:gap-32 mb-16 md:mb-32">
                 {categories.map((category) => {
-                    const categoryProjects = projects.filter(p => p.category === category);
+                    const categoryProjects = projects.filter(p => p.category === category && !p.hidden);
                     // if (categoryProjects.length === 0) return null; // Logic removed to show empty categories
 
                     return (

@@ -119,6 +119,8 @@ export async function generateMetadata({ params }) {
     return {
         title,
         description,
+        // Hidden projects: page exists for people with the link, but search engines skip it
+        ...(project.hidden ? { robots: { index: false, follow: false } } : {}),
         ...(project.keywords ? { keywords: project.keywords } : {}),
         alternates: { canonical: url },
         openGraph: {
@@ -203,9 +205,9 @@ export default async function WorkDetails({ params }) {
     // Get next 3 projects with incrementing ids (wrap around if needed)
     const currentIndex = projects.findIndex(p => p.slug === id);
     const otherProjects = [];
-    for (let i = 1; i <= 4; i++) {
-        const nextIndex = (currentIndex + i) % projects.length;
-        otherProjects.push(projects[nextIndex]);
+    for (let i = 1; i < projects.length && otherProjects.length < 4; i++) {
+        const next = projects[(currentIndex + i) % projects.length];
+        if (!next.hidden) otherProjects.push(next);
     }
 
     const videoItems = (project.details || []).filter((item) => item.type === 'video' && item.vimeoId);

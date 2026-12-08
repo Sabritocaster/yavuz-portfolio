@@ -290,6 +290,31 @@ export const projects = [
             { type: 'image', src: '/images/Motion/3_Inky/Inky2_EXTENDED.jpg', isFullscreen: true },
         ]
     },
+    // Hidden project: not listed anywhere on the site, reachable only by its direct link
+    // https://yavuzdagdelen.com/work/parasite-4047782536/
+    {
+        id: 16,
+        title: 'Parasite, A Visual Novel',
+        category: 'Personal',
+        description: 'Game Project Created Within 48 Hours',
+        slug: 'parasite-4047782536',
+        date: '2025',
+        image: '/images/Personal/Parasite1.webp',
+        colSpan: 4,
+        hidden: true,
+        longDescription: `This visual novel was created in 48 hours for the Bilkent Game Development and Animation Club's Game Jam, based on the theme "Parasite." As a team, we chose to use the concept of a parasite as a metaphor for how people can infect someone's life, fundamentally altering their worldview.
+
+Play the game: [Download from Google Drive](https://drive.google.com/drive/folders/1SZsffRrePB8hFOHbtx1D62fQ1VZ6zAAW?usp=sharing)
+
+Visuals: Reyyan Fidan & Yavuz Dağdelen
+Programming: Melih Uçan
+Sound Design: Başar Asa`,
+        details: [
+            { type: 'video', vimeoId: '1163088423', title: 'Parasite: Visual Novel Project – Ambience Loop', isFullscreen: false },
+            { type: 'image', src: '/images/Personal/Parasite1.webp', isFullscreen: false },
+            { type: 'image', src: '/images/Personal/Parasite2.webp', isFullscreen: false },
+        ]
+    },
 ];
 
 export const categories = ['Branding', 'Editorial', 'Poster', 'UI/UX', 'Motion'];
