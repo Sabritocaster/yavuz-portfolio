@@ -212,7 +212,7 @@ export const projects = [
         slug: 'emir-furkan-tekkalmaz',
         date: '2026',
         image: '/images/UI_UX/Emir_Furkan_Tekkalmaz/Thumb_2.mp4',
-        colSpan: 6,
+        colSpan: 4,
         longDescription: 'A minimalist, responsive portfolio website designed and developed for contemporary painter Emir Furkan Tekkalmaz. The platform features fluid typography, dynamic light and dark theme synchronization, custom artwork gallery navigation, and immersive interactive viewports.',
         details: [
             { type: 'image', src: '/images/UI_UX/Emir_Furkan_Tekkalmaz/Long_Scroll_3_FULL.jpg', isFullscreen: true },
@@ -229,7 +229,7 @@ export const projects = [
         date: '2026',
         image: '/images/UI_UX/Cashif/Cashif_Website_Mockup.webp',
         imageAlt: 'Three Cashif app screens: weekly finance scenarios, a completed lesson with XP and streak, and a virtual stock portfolio simulation',
-        colSpan: 6,
+        colSpan: 4,
         seoDescription: 'Mobile app UI design for Cashif, a gamified financial literacy app with weekly finance scenarios, short lessons and a virtual stock portfolio.',
         keywords: ['Cashif', 'cashif app', 'mobile app UI', 'UI design', 'fintech app design', 'financial literacy app', 'borsa simülasyonu', 'finansal okuryazarlık', 'Yavuz Dağdelen'],
         longDescription: 'UI design for Cashif, a mobile app that turns financial literacy into a daily habit. Users work through weekly scenarios based on real economic events, complete short gamified lessons that earn XP and build streaks, and practise investing with a virtual stock portfolio before risking real money.',
@@ -238,6 +238,23 @@ export const projects = [
         ],
         wip: true,
         clickable: false
+    },
+    {
+        id: 23,
+        title: 'Coral Blast',
+        category: 'UI/UX',
+        description: 'Mobile Game UI Design',
+        slug: 'coral-blast',
+        date: '2026',
+        image: '/images/UI_UX/Coral_Blast/Coral_Blast_Thumb.webp',
+        imageAlt: 'Coral Blast game logo on a light blue background with fish shapes',
+        colSpan: 4,
+        seoDescription: 'UI system for Coral Blast, a mobile puzzle game prototype: 8 core screens, 7 popups and themed variants for Hard, Super Hard and Extremely Hard levels.',
+        keywords: ['Coral Blast', 'mobile game UI', 'game UI design', 'UI system', 'puzzle game', 'Dream Games', 'Yavuz Dağdelen'],
+        longDescription: 'Designed the complete UI system from scratch for Coral Blast, a new game prototype, during my UI art internship at Dream Games. Built within a 6-week production cycle, it covers 8 core screens and 7 popups, with themed variants for Hard, Super Hard and Extremely Hard levels.',
+        details: [
+            { type: 'image', src: '/images/UI_UX/Coral_Blast/Coral_Blast_UI.webp', alt: 'Coral Blast UI: splash and home screens, difficulty themes, and shop screen with gold assets', isFullscreen: true },
+        ]
     },
 
     // Motion Projects
